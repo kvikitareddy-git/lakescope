@@ -1244,7 +1244,7 @@ class DeltaReader:
             "path": self.path,
             "version": snapshot.version,
             "name": metadata.get("name") or self._folder_name if known else None,
-            "description": None,
+            "description": metadata.get("description") if known else None,
             "partition_columns": metadata.get("partitionColumns", []) if known else None,
             "num_files": None,       # not derivable without checkpoint parquet
             "total_size_bytes": None,

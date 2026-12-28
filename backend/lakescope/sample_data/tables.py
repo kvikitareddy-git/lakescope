@@ -35,6 +35,7 @@ def _append_orders(table: Path, i: int) -> None:
         mode="append",
         partition_by=["day"],
         name="orders",
+        description="Orders by day of the week",
     )
 
 

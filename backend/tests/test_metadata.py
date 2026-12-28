@@ -215,7 +215,8 @@ def test_unknown_metadata_is_said_to_be_unknown(client, publish, tmp_path, monke
     info = get_json(client, "info", path)
     assert info["metadata_error"] == error
     assert info["version"] == newest
-    assert [info[name] for name in ("name", "partition_columns", "created_time", "configuration")] == [None] * 4
+    for name in ("name", "description", "partition_columns", "created_time", "configuration"):
+        assert info[name] is None
 
     schema = client.get("/api/schema", params={"path": path})
     assert (schema.status_code, schema.json()) == (500, {"detail": error})

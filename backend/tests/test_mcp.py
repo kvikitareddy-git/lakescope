@@ -459,7 +459,7 @@ def test_text_from_the_table_is_only_in_fields_named_after_it(local, tmp_path, b
         assert not result.is_error, result.content[0].text
         search(result.structured_content, None)
     assert found == {"table_name", "name", "comment", "operation", "user_note_or_engine", "predicate", "note",
-                     "partition_columns", *([] if broken else ["table_comment"])}
+                     "partition_columns", "table_comment"}
     assert "987654321" not in str([result.structured_content for result in results])
     if not broken:  # the rules that would quote the table do report something
         assert {"small_partitions", "uneven_partitions"} <= {f["id"] for f in results[4].structured_content["findings"]}

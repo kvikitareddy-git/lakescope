@@ -11,6 +11,7 @@ from lakescope.sample_data.tables import ORDERS_KEY, build_orders, upload
 def test_info(client):
     info = get_json(client, "info", TABLE)
     assert info["name"] == "orders"
+    assert info["description"] == "Orders by day of the week"
     assert info["version"] == 13
     assert info["partition_columns"] == ["day"]
     assert info["num_files"] == 4
@@ -55,6 +56,7 @@ def test_fallback_when_checkpoint_is_unreadable(client):
     info = get_json(client, "info", BROKEN_CHECKPOINT_TABLE)
     assert info["version"] == 13
     assert info["num_files"] is None
+    assert info["description"] == "Orders by day of the week"
     assert [f["name"] for f in get_json(client, "schema", BROKEN_CHECKPOINT_TABLE)] == ["id", "day"]
     assert get_json(client, "history", BROKEN_CHECKPOINT_TABLE, limit=2)[0]["operation"] == "WRITE"
     assert get_json(client, "health", BROKEN_CHECKPOINT_TABLE)["last_optimize"]["version"] == 10
